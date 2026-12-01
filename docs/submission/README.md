@@ -6,7 +6,9 @@ The deadline supplied for this submission is Sunday, 29 November 2026. Attach th
 2. [Original project proposal](CattleClass-Project-Proposal.pdf)
 3. [GitHub link as plain text](CattleClass-GitHub-Link.txt)
 
-Use the [presentation PDF](CattleClass-Presentation.pdf) or [editable PowerPoint](CattleClass-Presentation.pptx) for the scheduled demonstration. The PowerPoint includes speaker notes. [Presenter guide](../slides.md) The report and original proposal use the group details in the proposal. The report documents both the scored CID experiments and the qualitative farm review. [Course guideline check](course-alignment.md)
+Use the [presentation PDF](CattleClass-Presentation.pdf) or [editable PowerPoint](CattleClass-Presentation.pptx) for the scheduled demonstration. The PowerPoint includes speaker notes. [Presenter guide](../slides.md) · [Teammate study and defence guide](CattleClass-Presentation-Study-Guide.pdf)
+
+The report and original proposal use the group details in the proposal. The report documents both the scored CID experiments and the qualitative farm review. [Course guideline check](course-alignment.md)
 
 ## Repository contents
 

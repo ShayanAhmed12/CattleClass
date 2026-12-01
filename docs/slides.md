@@ -1,27 +1,33 @@
 # CattleClass course presentation
 
-The 18-slide deck is available as an [editable PowerPoint with speaker notes](submission/CattleClass-Presentation.pptx) and a [presentation PDF](submission/CattleClass-Presentation.pdf). The 14 main slides cover the six CS4045 topics in 10 minutes, including a short demo. Slides 15 through 18 are for questions.
+The 20-slide deck is available as an [editable PowerPoint with speaker notes](submission/CattleClass-Presentation.pptx) and a [presentation PDF](submission/CattleClass-Presentation.pdf). The 14 main slides run for **9:00 including the demo**, leaving one minute within the course's 10-minute slot. Slides 15 through 20 are for questions. Start with the [study guide PDF](submission/CattleClass-Presentation-Study-Guide.pdf) to learn the pipeline or prepare for the individual defence.
 
 ## Main presentation
 
 | Slide | Time | What to explain |
 | --- | ---: | --- |
 | CattleClass | 0:20 | Introduce the team and the visual recognition task. |
-| Problem Definition | 0:35 | Define the single-photo input, supervised training labels, five breed classes and top-three output. |
-| Novelty – Real Life Application | 1:35 | Start with a livestock keeper checking an uncertain breed entry. Show how the phone demo ranks three suggestions. Explain the contribution of the prototype and its grouped and photo-quality tests. Mention Eid briefly as another possible use. |
-| Dataset | 0:50 | Follow the CID photo counts from the full archive to the grouped benchmark. Read the breed distribution and describe the recorded age and weight coverage. |
-| How we prevent test leakage | 0:35 | Read one row of the five-fold diagram. Explain why linked photos stay together and how grouped validation controls early stopping. |
-| Al-Emaan Cattle Farm | 0:45 | Credit the farm and show its photographed logo and three cattle-only crops. The team collected 115 photos and ran the classifier on 100 single-subject photos, including 43 clear side views. The farm photos stayed outside training. Verified labels are needed to score accuracy. |
-| Implementation | 0:55 | Follow an uploaded image through preprocessing, the EfficientNet-B0 backbone and the new five-class head. Point out the original ImageNet head that was removed. |
-| Train the head, then fine-tune | 0:40 | Explain which weights update in each stage, the learning rates, class weights and early stopping. |
-| Performance Evaluation | 0:45 | Lead with balanced accuracy rising from 20.0% for always guessing Local to 58.0%. Fine-tuning raised macro-F1 from 0.453 to 0.500. Compare both top-1 scores and explain why a breed-balanced metric matters. |
-| Breed strengths and errors | 0:45 | Read the row-normalized confusion matrix. The model correctly identified 101 of 122 Holstein cross photos. The highlighted cell shows 64 of 137 recorded Sindhi photos classified as Sahiwal. |
-| Engineered Test Photos | 0:35 | Compare the effects of blur, darkening and occlusion on the same held-out photos. Strong darkening left macro-F1 at 0.477, while strong blur lowered it to 0.189. |
-| What Grad-CAM Shows | 0:35 | Explain how score gradients weight the spatial feature maps. Inspect the overlay on an example photo outside CID. |
-| Age and Weight as Regression | 0:30 | Explain the joint result and 22.72 kg average absolute weight error on CID. Show that the median-age baseline had lower error. Use the backup slide for the weight transfer check. |
-| Ethical Considerations | 0:35 | Explain how to verify model suggestions, get permission for photography and handle the limits of the farm evidence. End the main talk here. |
+| Problem Definition | 0:30 | Define the single-photo input, supervised labels, five breed classes and top-three output. |
+| Novelty – Real Life Application | 1:05 | Explain the breed-record use case for about 35 seconds and demo one breed prediction for about 30 seconds. Eid is a secondary example. |
+| Dataset | 0:40 | Follow the CID photo counts from archive to benchmark. Show why the Local label dominates. |
+| How we reduce test leakage | 0:35 | Read one row of the five-fold diagram. Explain why linked photos stay together and why validation controls early stopping. |
+| Al-Emaan Cattle Farm | 0:40 | Credit the farm and show its sign and cattle photos. Of 115 collected photos, 100 single-subject photos went through inference, including 43 clear side views. Explain that a scored comparison needs independently verified breed labels and animal IDs. |
+| Implementation | 0:55 | Trace an uploaded photo through preprocessing, the TensorFlow/Keras backbone and the five-class head. Point out which original ImageNet layers were replaced. |
+| One training step | 0:55 | Use a labelled Sahiwal photo to explain a forward pass, weighted cross-entropy, backpropagation and Adam. Identify which weights update in each stage and why the learning rate changes. |
+| Performance Evaluation | 0:45 | Compare 20.0%, 53.3% and 58.0% balanced accuracy on the same folds. The frozen-to-fine-tuned comparison isolates the added training stage. Show the raw accuracy trade-off and the macro-F1 gain. |
+| Breed strengths and errors | 0:40 | Use Holstein cross to distinguish precision (101/192) from recall (101/122). Then find the 64 of 137 recorded Sindhi photos predicted as Sahiwal. |
+| Engineered Test Photos | 0:35 | Explain why changing the same held-out photos isolates the effect of each treatment. Strong blur lowered macro-F1 from 0.500 to 0.189. |
+| One held-out error | 0:40 | The case was recorded as Sahiwal and predicted Local at 95%. Describe what was visible in the original image and how to test a possible background effect. |
+| Ethical Considerations | 0:20 | Explain verification by a person, permission for photography and access to identifiable photos. |
+| What we demonstrated | 0:20 | Give the main result and scope. The fine-tuned model reached 58.0% balanced accuracy on held-out CID photos. The app gives a shortlist, and farm accuracy still needs a labelled field test. |
 
-Open the app before the talk. Follow the [pretrained setup](../README.md#run-the-research-demo) and launch it with `python demo.py --research`. Use a clear side-view photo you are allowed to share.
+## Demo and handoffs
+
+From the repository root in the prepared Python environment, cache the breed model ahead of time with `python -m cattle_breed.pretrained --breed` and start the local app with `python demo.py`. Open the browser tab before the talk. Use a clear, permission-cleared photo. Upload it, run the prediction and read the shortlist. If the app stalls, use the screenshots on slide 3. [Setup](../README.md#run-the-research-demo)
+
+A possible split is slides 1–5, 6–8, and 9–14. Agree on who takes each section and rehearse both transitions as part of the nine-minute run. Each person should prepare an example of work they actually did and be ready to trace a photo through the whole pipeline. [Individual defence questions](defense_questions.md)
+
+Before presenting, confirm with the lecturer whether the hand-collected inference review meets the course expectation. Check which farm images are cleared for sharing. [Farm review](farm-review.md)
 
 ## Defending the novelty claim
 
@@ -36,9 +42,11 @@ Open the app before the talk. Follow the [pretrained setup](../README.md#run-the
 | Slide | Use it to explain |
 | --- | --- |
 | How a Photo Becomes Model Input | How aspect-ratio-preserving padding and cropping produce a 224 × 224 input. |
-| Inside EfficientNet-B0 | How a typical MBConv6 block expands channels, filters them, applies channel attention, and projects back. Explain the skip connection and how tensor dimensions change across the backbone. |
-| Farm Predictions by Label | How often the model chose each class on the 100 single-subject photos and the overlapping subset of 43 clear side views. |
-| Why External Validation Matters | Mean absolute error, and why the separate public Angus weight test helps check whether CID results transfer. |
+| Inside EfficientNet-B0 | Expansion, depthwise filtering, channel attention, projection, and the optional skip connection. |
+| What Grad-CAM Shows | How gradients weight spatial feature maps. The example is an illustration from outside CID. |
+| Farm Predictions by Label | How often the model chose each class on 100 single-subject photos and the overlapping 43 side views. |
+| Age and Weight as Regression | Continuous research estimates, the joint thresholds and the age baseline. |
+| Why External Validation Matters | Weight mean absolute error on held-out CID and on the separate public Angus transfer check. |
 
 ## Sources
 
