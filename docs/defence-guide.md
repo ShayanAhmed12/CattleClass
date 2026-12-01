@@ -41,7 +41,7 @@ header-includes:
 \vspace{0.55cm}
 ```
 
-CattleClass takes one cattle photograph and ranks five supported breed labels. A livestock keeper at intake can use the ranked suggestions to decide which records to check or which questions to ask a handler. The research demo also estimates age and weight. The course result centres on classifying breed from images under CS4045 Option A.
+Start here if you have never opened the project. CattleClass is a small website that takes a cattle photo and suggests possible breeds. This guide first shows what a user sees, then explains how the software learned to make those suggestions and what our tests found.
 
 ```{=latex}
 \vspace{0.25cm}
@@ -52,18 +52,72 @@ CattleClass takes one cattle photograph and ranks five supported breed labels. A
 
 | Page | What to be able to explain |
 |:----|:---------------------------------------|
-| 2 | Where CID labels come from, why groups matter and what the farm photos add |
-| 3 | How pixels become feature maps, logits and the breed ranking |
-| 4 | What happens in a training step and what changes from E1 to E2 |
-| 5 | Why Local-only is hard to beat on accuracy and how to read the confusion matrix |
-| 6 | What the engineered tests and the anonymized error show |
-| 7 | How age and weight are estimated and what would validate field use |
-| 8 | How to run the demo and rehearse the nine-minute presentation |
-| 9 | How to answer individual defence questions with evidence |
+| 2 | What the app does, with a real demo example |
+| 3 | What training, inference and baselines mean, and where to find the files |
+| 4 | Where CID labels come from, why groups matter and what the farm photos add |
+| 5 | How pixels become feature maps, logits and the breed ranking |
+| 6 | What happens in a training step and what changes from E1 to E2 |
+| 7 | Why Local-only is hard to beat on accuracy and how to read the confusion matrix |
+| 8 | What the engineered tests and the anonymized error show |
+| 9 | How age and weight are estimated and what would validate field use |
+| 10 | How to run the demo and rehearse the nine-minute presentation |
+| 11 | How to answer individual defence questions with evidence |
 
 ### Explain the contribution in one breath
 
 “We adapted a published image model to five cattle labels, built a phone-browser demo and evaluated it on grouped CID photos. The split keeps photos of the same animal and suspected duplicates together. We also tested how deliberate blur, darkening and occlusion change the breed results.” [Project report](https://github.com/ShayanAhmed12/CattleClass/blob/main/docs/report.md) · [Course submission](https://github.com/ShayanAhmed12/CattleClass/tree/main/docs/submission)
+
+\newpage
+
+## Meet CattleClass
+
+Imagine a livestock keeper takes in an animal and sees an uncertain breed entry in its records. Using a phone or computer, the keeper uploads a clear side photo of that animal. CattleClass replies with a short list of likely labels. The keeper can use the list to choose which record to check or what to ask an experienced handler. Eid shopping is another example of this workflow.
+
+### Follow one example
+
+The presentation uses a public-domain photo of a black-and-white cow. In the breed demo, the top three results were **Holstein cross (about 93%)**, **Local (about 5%)** and **Sahiwal (about 1%)**. The scores show how the model ranked the labels it knows. The 93% is a score for this particular photo. The test accuracy of the whole system is measured separately using many labelled photos. The example photo is outside the cattle dataset used to train and evaluate the model. [Demo photo](https://commons.wikimedia.org/wiki/File:Cow_female_black_white.jpg) · [How to open the app](https://github.com/ShayanAhmed12/CattleClass#run-the-research-demo)
+
+### What the project covers
+
+| Part | In plain language |
+|:--------|:----------------|
+| Breed demo | The main course project. One picture of one animal goes in. The app scores five labels and displays the top three. |
+| Research demo | The same upload also gives estimated age in months and live weight in kilograms. These estimates are studied separately. |
+| CID benchmark | The Cow Images Dataset supplies photos and recorded labels. The team used it to train and test the model on separate groups. |
+| Al-Emaan Cattle Farm | The team collected a separate set of photos and ran the breed demo on them. Scoring farm accuracy requires verified breed records. |
+
+The five labels are Holstein cross, Local, Red Chittagong, Sahiwal and Sindhi. **Local** is a broad dataset label for indigenous cattle. The project falls under the course’s image classification option. It assigns labels to the photo as a whole. An application that finds and labels several animals in one photo would need to locate each animal as well.
+
+### Start here if you have ten minutes
+
+Read these two introductory pages. Then read **Read the breed results** on page 7 and **Run the demo and rehearse the talk** on page 10. Return to the technical pages to practise explaining the steps in your own words. You can learn the whole presentation from this guide before running any code. [Presentation slides](https://github.com/ShayanAhmed12/CattleClass/blob/main/docs/submission/CattleClass-Presentation.pdf)
+
+\newpage
+
+## The terms you will hear
+
+### Learning from labelled examples
+
+- **Dataset and label.** A dataset is a set of examples. In CattleClass an example is a photo with a recorded breed. That recorded breed is its label. CID also supplies age and weight records for the research experiments.
+- **Model and training.** The model takes numbers from a photo and produces five breed scores. During training, the software compares those scores with the recorded label and adjusts the model’s weights, the numbers it can learn.
+- **Validation and testing.** Validation helps decide when to stop training. The test set is held aside to measure performance on examples the model has not seen during training. We keep pictures of the same animal in the same group so a second view cannot accidentally give the model a head start.
+- **Inference.** This is using a trained model on a new photo. The demo runs inference. It can give suggestions without a breed, age or weight record supplied by the user.
+- **Baseline.** This is a comparison method. One baseline guesses the most common label, Local, for every photo. Another uses features learned on ImageNet and trains only the final breed-scoring part. We use both so we can explain what each stage adds.
+- **Classification and regression.** Classification predicts a category such as Sahiwal. Regression predicts an amount such as 310 kg. CattleClass uses classification for breed and regression for the optional age and weight estimates.
+
+### Where to look in the repository
+
+Open the [CattleClass GitHub repository](https://github.com/ShayanAhmed12/CattleClass) in your browser. You can read these files directly online.
+
+| File or folder | What you will find |
+|:--------|:----------------|
+| [README.md](https://github.com/ShayanAhmed12/CattleClass#readme) | How to run the demo with the released model. |
+| [PROJECT.md](https://github.com/ShayanAhmed12/CattleClass/blob/main/PROJECT.md) | The project overview, model limits and commands to reproduce the experiments. |
+| [prepare_data.py](https://github.com/ShayanAhmed12/CattleClass/blob/main/prepare_data.py), [train.py](https://github.com/ShayanAhmed12/CattleClass/blob/main/train.py), [evaluate.py](https://github.com/ShayanAhmed12/CattleClass/blob/main/evaluate.py) | The steps for preparing the data, learning the weights and checking the results. |
+| [demo.py](https://github.com/ShayanAhmed12/CattleClass/blob/main/demo.py) | The browser app that takes a photo and displays the scores. |
+| [results](https://github.com/ShayanAhmed12/CattleClass/tree/main/results) and [submission files](https://github.com/ShayanAhmed12/CattleClass/tree/main/docs/submission) | The saved benchmark evidence, report and slides. |
+
+**Check your understanding.** Why does the model need recorded breed labels when learning, while the person using the demo only uploads a photo? During training, labels tell the software how well it predicted. During inference, it uses the weights it already learned.
 
 \newpage
 
@@ -241,11 +295,11 @@ Upload the public-domain USDA demo photo, select **Identify breed** and read the
 | **4–6** · 1:55 | Trace 2,056 → 2,012 → 1,893 photos. Show how groups stay together and explain the farm’s 115 / 100 / 43 counts. |
 | **7–8** · 1:50 | Follow the photo from RGB to softmax. On **One training step**, explain loss, one update, E1 and E2. |
 | **9–12** · 2:40 | Compare metrics, read the confusion matrix and report the blur drop. On **One held-out error**, explain the Sahiwal → Local case. |
-| **13–14** · 0:40 | Explain permission and verification. Close with **What we demonstrated** and the remaining validation gap. |
+| **13–14** · 0:40 | Explain permission and verification. Close on **Thank you** with the main result and the remaining validation gap. |
 
 **Demo cue.** “I upload a clear side photo and select Identify breed. The app shows its three highest breed scores. A keeper can use the suggestions to decide which records to check.”
 
-**Backup slides 15–20.** Preprocessing, MBConv, Grad-CAM, farm prediction counts, age and weight, and the external weight check. Keep them for questions following the main talk. [Presenter notes](https://github.com/ShayanAhmed12/CattleClass/blob/main/docs/slides.md)
+**Backup slides 15–20.** Preprocessing, MBConv, Grad-CAM, farm prediction counts, age and weight, and the external weight check. Keep them for questions following the main talk. Slide 21 returns to the **Thank you** summary. [Presenter notes](https://github.com/ShayanAhmed12/CattleClass/blob/main/docs/slides.md)
 
 ### Rehearse twice as a team
 

@@ -1,6 +1,6 @@
 # CattleClass course presentation
 
-The 20-slide deck is available as an [editable PowerPoint with speaker notes](submission/CattleClass-Presentation.pptx) and a [presentation PDF](submission/CattleClass-Presentation.pdf). The 14 main slides run for **9:00 including the demo**, leaving one minute within the course's 10-minute slot. Slides 15 through 20 are for questions. Start with the [study guide PDF](submission/CattleClass-Presentation-Study-Guide.pdf) to learn the pipeline or prepare for the individual defence.
+The 21-slide deck is available as an [editable PowerPoint with speaker notes](submission/CattleClass-Presentation.pptx) and a [presentation PDF](submission/CattleClass-Presentation.pdf). The 14 main slides run for **9:00 including the demo**, leaving one minute within the course's 10-minute slot. Slides 15 through 20 are for questions. Slide 21 repeats the **Thank you** summary after the appendix. Start with the [study guide PDF](submission/CattleClass-Presentation-Study-Guide.pdf) to learn the pipeline or prepare for the individual defence.
 
 ## Main presentation
 
@@ -19,7 +19,7 @@ The 20-slide deck is available as an [editable PowerPoint with speaker notes](su
 | Engineered Test Photos | 0:35 | Explain why changing the same held-out photos isolates the effect of each treatment. Strong blur lowered macro-F1 from 0.500 to 0.189. |
 | One held-out error | 0:40 | The case was recorded as Sahiwal and predicted Local at 95%. Describe what was visible in the original image and how to test a possible background effect. |
 | Ethical Considerations | 0:20 | Explain verification by a person, permission for photography and access to identifiable photos. |
-| What we demonstrated | 0:20 | Give the main result and scope. The fine-tuned model reached 58.0% balanced accuracy on held-out CID photos. The app gives a shortlist, and farm accuracy still needs a labelled field test. |
+| Thank you | 0:20 | Give the main result and scope. The fine-tuned model reached 58.0% balanced accuracy on held-out CID photos. The app gives a shortlist, and farm accuracy still needs a labelled field test. |
 
 ## Demo and handoffs
 
