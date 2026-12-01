@@ -1,71 +1,39 @@
----
-title: Cattle Breed Classification
-subtitle: CS4045 · Working presentation
-aspectratio: 169
----
+# CattleClass course presentation
 
-## Research question · 45 seconds
+The 18-slide deck is available as an [editable PowerPoint with speaker notes](submission/CattleClass-Presentation.pptx) and a [presentation PDF](submission/CattleClass-Presentation.pdf). The 14 main slides cover the six CS4045 topics in 9 minutes 30 seconds, including the demo. Slides 15 through 18 are for questions or a longer presentation.
 
-- How accurately can a model predict cattle breed and recorded traits for held-out CID animals?
-- One photo yields five probabilities.
-- The intended use is to suggest a breed for a human to check.
+## Main presentation
 
-## CID labels · 60 seconds
+| Slide | Time | What to explain |
+| --- | ---: | --- |
+| CattleClass | 0:25 | Introduce the team and the visual recognition task. |
+| Problem definition | 0:30 | Training uses photos with known labels. At inference, the model gets only RGB pixel values. |
+| Novelty and real-life application | 1:25 | Show the Gradio demo and explain how a keeper might check the top three suggestions against records. |
+| Dataset | 0:30 | Explain CID, the photo and animal counts, and why near-duplicates matter. |
+| Local dominates the dataset | 0:30 | Read the class distribution chart and explain why overall accuracy can favour a common breed. |
+| How we avoid test leakage | 0:35 | Read a row of the fold diagram. Explain how we keep linked photos together and hold out each group once. |
+| From a photo to model input | 0:35 | Compare the original, padded and cropped images. Explain why training varies the crop. |
+| Implementation | 0:40 | Follow pixels through convolution, pooling and softmax to the five breed scores. |
+| Transfer learning in two stages | 0:55 | Explain what changes when the backbone is frozen or unfrozen. Connect class weights and early stopping to the training loss. |
+| Performance evaluation | 0:45 | Compare three methods on the same test folds. Explain why macro-F1 gives each breed equal weight. |
+| Read the confusion matrix | 0:35 | Trace the Sindhi row and compare correct predictions with mistakes to Sahiwal. |
+| What Grad-CAM shows | 1:00 | The gradients for a chosen breed score weight the spatial feature maps. Use the overlay to inspect influential regions. |
+| Age and weight as regression | 0:30 | Explain the three targets and why the median-age baseline matters. |
+| Ethical considerations | 0:35 | Explain how to check suggestions, report limits, and handle photographs. End the main presentation here. |
 
-- **CID:** 503 source animal IDs and 2,012 photos before deduplication.
-- CID links breed, age and live weight to the photographed animal.
-- The breed model predicts five classes. The trait models run on the same grouped folds.
+Open the app before the talk. Follow the [pretrained setup](../README.md#run-the-research-demo) and launch it with `python demo.py --research`. Use a clear side-view photo you are allowed to share.
 
-## Preventing leakage · 75 seconds
+## Backup slides
 
-- Match CID photos to metadata using normalized SKUs.
-- Compare perceptual hashes and group linked SKUs before splitting.
-- Keep 1,893 CID photos in 371 groups after deduplication.
-- Hold out animals in five test folds. Use a separate grouped validation split.
-- Verify every train, validation and test split has all five classes.
+| Slide | Use it to explain |
+| --- | --- |
+| How a filter makes a feature map | A worked example of weight sharing and average pooling. |
+| How training updates the model | Cross-entropy, gradients, Adam, and the learning-rate change during fine-tuning. |
+| How image quality changed the scores | Controlled blur, darkening, and occlusion. The four images illustrate the treatments. The scores come from the held-out CID folds. |
+| Age and weight need more evidence | Mean absolute error, the age baseline, and the separate public Angus weight check. |
 
-## Transfer learning · 75 seconds
+## Sources
 
-- Cache 240-pixel RGB letterboxes. Crop to 224 pixels for the model.
-- E1 trains the new head on frozen ImageNet EfficientNet-B0 features.
-- E2 fine-tunes the backbone while keeping BatchNorm statistics fixed.
-- Use class weights, label smoothing and validation-based early stopping.
-- Train the final model using all CID photos and median selected epochs.
-
-## Measured baseline · 60 seconds
-
-| B0 on CID | Value |
-|---|---:|
-| Mean accuracy | 70.3% |
-| Mean balanced accuracy | 20.0% |
-| Mean macro-F1 | 0.165 ± 0.001 |
-
-Always predicting Local achieves high accuracy because Local is common. Class-balanced metrics expose the missing recall on four classes.
-
-## Held-out results and robustness · 75 seconds
-
-- E1/E2 compare frozen transfer and fine-tuning on held-out CID groups.
-- E5 measures changes under blur, darkness and occlusion.
-- On the five real CID folds, E1 macro-F1 was 0.453 and E2 macro-F1 was 0.500.
-
-## Errors and limitations · 60 seconds
-
-- Check rare breeds, ambiguous source labels and differences in photography.
-- Use local Grad-CAM overlays to discuss candidate visual cues.
-- CID is market-heavy. The weight and age records need independent field confirmation.
-- A background-only model performed well on a small CID weight subset.
-
-## Demo and conclusion · 90 seconds
-
-- Upload a reviewed cattle photo and show the top three predicted breeds.
-- The demo uses the same crop and pixel range as evaluation.
-- Demonstrate the trained final model and keep a private backup recording.
-- E6 used half the CID training groups and reached 0.467 macro-F1 on the same test folds.
-- CID trait research reached 22.72 kg weight MAE and 53.3% age balanced accuracy.
-
-## Discussion · 60 seconds
-
-- Why split by animal and compare perceptual hashes?
-- Why report macro-F1 alongside accuracy?
-- What does the model learn from coat, pose and background?
-- Codex assisted with implementation, tests and documentation. The individual defence covers the methods, results and limits.
+- [CID data and folds](data.md) · [Keras model and Grad-CAM implementation](../cattle_breed/model.py) · [Training and evaluation methods](report.md)
+- [Breed metrics](../results/metrics.csv) · [Confusion matrix](../results/cid_cv_details.json) · [Joint results](../results/cid_joint.json) · [Separate public Angus weight check](../results/cowdatabase2_weight.json)
+- The illustrative photo is public-domain photography by Keith Weller / USDA. The demo screenshot and Grad-CAM overlay are real outputs from the published models using that photo, which is outside CID. The diagram with small integer matrices is a teaching example. [Cover photo source](https://commons.wikimedia.org/wiki/File:Cow_female_black_white.jpg)
