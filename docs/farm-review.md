@@ -1,6 +1,6 @@
 # Farm photo review
 
-The `CattleFarm` upload contains 115 photographs from a separate farm setting. Signage identifies Al Emaan Cattle Farm. Its images were used for an exploratory inference review outside the CID training and benchmark folds. The photographer, permissions, breed records, and official animal IDs were not established for this review.
+The `CattleFarm` upload contains 115 photographs from a separate farm setting. The team identified the collection site as Al-Emaan Cattle Farm. Its images were used for an exploratory inference review outside the CID training and benchmark folds. The photographer, permissions, breed records, and official animal IDs were not established for this review.
 
 | Review item | Photos |
 | --- | ---: |
@@ -26,4 +26,4 @@ This documents inference on hand-collected data. With zero verified labels, farm
 
 For a scored breed test, have the farm or a qualified reviewer confirm breeds independently of the model and identify repeat animals. Record who collected and labelled the data, along with site permission and reuse terms. Resolve out-of-scope breeds explicitly. Keep the farm data separate from CID training and report which attempts were evaluable. Breed evaluation needs breed records. The age and weight extensions would require their own age and scale references. [Field trait protocol](traits.md#collect-and-lock-a-field-study)
 
-Some raw uploads show identifiable people. The course materials use aggregates and the public-domain demo example. Restrict access to the raw photos and share only permission-cleared material without identifying details. The public repository history is a separate part of that remediation. [Course privacy requirements](https://github.com/ShayanAhmed12/CattleClass/blob/82b6f78/docs/guidelines.pdf)
+Some raw uploads show identifiable people. The slides use aggregates, cattle-only crops, a crop of the farm sign, and the public-domain demo example. Restrict access to the raw photos and share only permission-cleared material without identifying details. The public repository history is a separate part of that remediation. [Course privacy requirements](https://github.com/ShayanAhmed12/CattleClass/blob/82b6f78/docs/guidelines.pdf)
