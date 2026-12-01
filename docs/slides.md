@@ -14,7 +14,7 @@ The 20-slide deck is available as an [editable PowerPoint with speaker notes](su
 | Al-Emaan Cattle Farm | 0:40 | Credit the farm and show its sign and cattle photos. Of 115 collected photos, 100 single-subject photos went through inference, including 43 clear side views. Explain that a scored comparison needs independently verified breed labels and animal IDs. |
 | Implementation | 0:55 | Trace an uploaded photo through preprocessing, the TensorFlow/Keras backbone and the five-class head. Point out which original ImageNet layers were replaced. |
 | One training step | 0:55 | Use a labelled Sahiwal photo to explain a forward pass, weighted cross-entropy, backpropagation and Adam. Identify which weights update in each stage and why the learning rate changes. |
-| Performance Evaluation | 0:45 | Compare 20.0%, 53.3% and 58.0% balanced accuracy on the same folds. The frozen-to-fine-tuned comparison isolates the added training stage. Show the raw accuracy trade-off and the macro-F1 gain. |
+| Performance Evaluation | 0:45 | Lead with improvement over the frozen backbone on all three metrics, including higher F1 for four of five breeds. Show the macro-F1 gain from 0.453 to 0.500 and the majority baseline’s higher raw accuracy. |
 | Breed strengths and errors | 0:40 | Use Holstein cross to distinguish precision (101/192) from recall (101/122). Then find the 64 of 137 recorded Sindhi photos predicted as Sahiwal. |
 | Engineered Test Photos | 0:35 | Explain why changing the same held-out photos isolates the effect of each treatment. Strong blur lowered macro-F1 from 0.500 to 0.189. |
 | One held-out error | 0:40 | The case was recorded as Sahiwal and predicted Local at 95%. Describe what was visible in the original image and how to test a possible background effect. |
@@ -45,8 +45,8 @@ Before presenting, confirm with the lecturer whether the hand-collected inferenc
 | Inside EfficientNet-B0 | Expansion, depthwise filtering, channel attention, projection, and the optional skip connection. |
 | What Grad-CAM Shows | How gradients weight spatial feature maps. The example is an illustration from outside CID. |
 | Farm Predictions by Label | How often the model chose each class on 100 single-subject photos and the overlapping 43 side views. |
-| Age and Weight as Regression | Continuous research estimates, the joint thresholds and the age baseline. |
-| Why External Validation Matters | Weight mean absolute error on held-out CID and on the separate public Angus transfer check. |
+| Age and Weight as Regression | On the same 503 held-out CID animals, weight error was 22.72 kg versus 39.33 kg for the predicted-breed median. The simpler age baseline did better. Explain the joint thresholds. |
+| Why External Validation Matters | The weight model beat the CID-median baseline on the separate Angus check. Its error remained high and zero estimates were within 10%. |
 
 ## Sources
 

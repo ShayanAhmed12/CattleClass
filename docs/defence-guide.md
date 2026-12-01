@@ -205,7 +205,7 @@ The research bundle puts a final breed classifier and two separate regression he
 |:------------------|:--------------------------------------------|
 | Numeric age on CID | 2.23 months MAE versus 1.59 months for the training-median baseline. The baseline did better. |
 | Age coverage | 375 records at 24 months, 123 at 30 and 5 at 36. Predictions ranged from 23.3 to 27.8 months. |
-| Weight on CID | 22.72 kg MAE. A small background-only control also performed well, so image-setting cues deserve further study. |
+| Weight on CID | 22.72 kg MAE versus 39.33 kg for the guessed breed’s median. A small background-only control also showed signal. |
 | Joint on CID | 179 of 503 animals (35.6%) met all three thresholds on one representative photo per source ID. |
 | Separate external weight check | A CID-trained weight candidate underestimated every one of 95 paired CowDatabase2 Angus animals in both views. Left MAE was 222.41 kg and right MAE was 237.11 kg. |
 

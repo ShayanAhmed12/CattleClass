@@ -40,6 +40,7 @@ Dataset scope changed to CID because it links breed, age and weight to the photo
 - Updated the [course presentation](slides.md) to credit Al-Emaan Cattle Farm and show its photographed logo. The results now lead with balanced accuracy and macro-F1, with top-1 accuracy, per-breed errors, and the limits of the field and trait evidence shown alongside.
 - Reworked the [novelty slide](slides.md#defending-the-novelty-claim) around checking livestock records from a phone photo. Added speaker notes and defence questions on the applied contribution, grouped and photo-quality tests, and field accuracy. Eid is a secondary example.
 - Revised the [presentation](slides.md) after a rubric review. The main talk is timed for nine minutes, including a breed demo. Added a walkthrough of one training step, an anonymized CID error and a results-focused close. Published the [teammate study and defence guide](submission/CattleClass-Presentation-Study-Guide.pdf) and updated the quick defence answers to the current age regression benchmark.
+- Updated the [results slides](slides.md) to highlight fine-tuning gains on CID and show the matched weight baseline comparison. The age and external weight results retain their benchmark limits.
 
 ## Usability and maintenance
 
