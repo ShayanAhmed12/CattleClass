@@ -36,7 +36,7 @@ Dataset scope changed to CID because it links breed, age and weight to the photo
 
 - Revised the [final report](submission/CattleClass-Project-Report.pdf) for plain language and clearer explanations of the methods and results.
 
-- Revised the [course presentation](slides.md) as a ten-slide PowerPoint and PDF. It follows the six course topics and adds explanations of convolution, transfer learning, Grad-CAM and the evaluation.
+- Expanded the [course presentation](slides.md) to 18 slides, with a timed main talk and backup slides. Added data figures, a demo screenshot with results, a live-model Grad-CAM example and a worked convolution diagram.
 
 ## Usability and maintenance
 
