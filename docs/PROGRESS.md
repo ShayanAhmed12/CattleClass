@@ -38,6 +38,7 @@ Dataset scope changed to CID because it links breed, age and weight to the photo
 
 - Rebuilt the [course presentation](slides.md) as an 18-slide deck, with a 10-minute main talk and four backup slides. Added the proposed Eid phone workflow, three cattle-only farm photo crops, Python-generated dataset and results figures, and diagrams of the program architecture and EfficientNet-B0 block. The slides distinguish scored CID results from the unlabelled farm review.
 - Updated the [course presentation](slides.md) to credit Al-Emaan Cattle Farm and show its photographed logo. The results now lead with balanced accuracy and macro-F1, with top-1 accuracy, per-breed errors, and the limits of the field and trait evidence shown alongside.
+- Reworked the [novelty slide](slides.md#defending-the-novelty-claim) around checking livestock records from a phone photo. Added speaker notes and defence questions on the applied contribution, grouped and photo-quality tests, and field accuracy. Eid is a secondary example.
 
 ## Usability and maintenance
 

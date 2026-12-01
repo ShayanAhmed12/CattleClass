@@ -8,7 +8,7 @@ The 18-slide deck is available as an [editable PowerPoint with speaker notes](su
 | --- | ---: | --- |
 | CattleClass | 0:20 | Introduce the team and the visual recognition task. |
 | Problem Definition | 0:35 | Define the single-photo input, supervised training labels, five breed classes and top-three output. |
-| Novelty – Real Life Application | 1:35 | Show the phone browser demo. Explain how Eid shoppers could compare and shortlist animals, then verify age, health and suitability with the seller. The market workflow is a proposed adaptation. |
+| Novelty – Real Life Application | 1:35 | Start with a livestock keeper checking an uncertain breed entry. Show how the phone demo ranks three suggestions. Explain the contribution of the prototype and its grouped and photo-quality tests. Mention Eid briefly as another possible use. |
 | Dataset | 0:50 | Follow the CID photo counts from the full archive to the grouped benchmark. Read the breed distribution and describe the recorded age and weight coverage. |
 | How we prevent test leakage | 0:35 | Read one row of the five-fold diagram. Explain why linked photos stay together and how grouped validation controls early stopping. |
 | Al-Emaan Cattle Farm | 0:45 | Credit the farm and show its photographed logo and three cattle-only crops. The team collected 115 photos and ran the classifier on 100 single-subject photos, including 43 clear side views. The farm photos stayed outside training. Verified labels are needed to score accuracy. |
@@ -22,6 +22,14 @@ The 18-slide deck is available as an [editable PowerPoint with speaker notes](su
 | Ethical Considerations | 0:35 | Explain how to verify model suggestions, get permission for photography and handle the limits of the farm evidence. End the main talk here. |
 
 Open the app before the talk. Follow the [pretrained setup](../README.md#run-the-research-demo) and launch it with `python demo.py --research`. Use a clear side-view photo you are allowed to share.
+
+## Defending the novelty claim
+
+- **What did the team add?** The team adapted EfficientNet-B0 to five CID labels, built a phone-browser workflow that ranks three breed suggestions, and compared frozen and fine-tuned models on the same animal-grouped folds. It also measured what happens when photo quality drops. EfficientNet-B0 and CID are published work. [EfficientNet paper](https://proceedings.mlr.press/v97/tan19a.html) · [CID paper](https://doi.org/10.1145/3542954.3543018) · [Evaluation report](report.md)
+- **Why would someone use it?** At intake, a keeper can use the suggestions to decide which records to check or what to ask a handler. A model score ranks the five supported classes. Breed ancestry needs records or expert verification. Time savings and adoption would need a user study.
+- **What did the photo-quality tests add?** Applying controlled changes to the same held-out photos showed that strong blur lowered macro-F1 from 0.500 to 0.189. This supports asking for a sharp photo or retaking a blurry one. [Engineered-test metrics](../results/metrics.csv)
+- **Does it work beyond CID?** The team ran the released model on 100 single-subject photos from Al-Emaan Cattle Farm. That exercise demonstrates inference on a separate collection. Accuracy at the farm needs independently verified breed labels and animal IDs. The age and weight estimates remain research outputs. [Farm review](farm-review.md) · [Joint trait benchmark](../results/cid_joint.json)
+- **Where does Eid fit?** It is a secondary example of the same workflow. A shopper could shortlist animals by breed and then confirm age, health and suitability with the seller or an experienced handler.
 
 ## Backup slides
 
