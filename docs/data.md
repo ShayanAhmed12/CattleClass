@@ -25,6 +25,10 @@ Preparation verifies the label-file checksum, matches the cleaned index against 
 
 A YOLOX-tiny detector and ViTPose-S model audited all indexed photos. Across 503 photos per suffix, the audit found 475, 497 and 434 image-left profiles for suffixes 0, 1 and 2, and 496 image-right profiles for suffix 3. These labels describe orientation within the frame. The camera geometry is uncalibrated. Run `python prepare_data.py --cid-samples` to make a private sample grid. [Pose audit](../results/viewpoint_and_detection_audit.json)
 
+## Hand-collected farm photos
+
+The separate farm collection has 115 photos and no verified breed labels or animal IDs. We report only aggregate predictions and photo review counts. The release was trained on CID, and the farm photos were reserved for exploratory inference. [Farm provenance and review](farm-review.md)
+
 ## Specialist datasets
 
 The default commands reproduce the CID studies. A separate source can supply breed labels for breed research, birth records and photo dates for age development and calibration, or scale readings and photo times for weight development and calibration. Review source provenance, reuse terms, capture conditions and coverage for the intended task. [Trait workflow](traits.md)

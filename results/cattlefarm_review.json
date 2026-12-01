@@ -1,0 +1,33 @@
+{
+  "scope": "qualitative_out_of_source_breed_review",
+  "photo_revision": "9c4ac0e2bf15c143aefe6fcae969cccd269f1556",
+  "source_site": "Al Emaan Cattle Farm, as shown on site signage",
+  "num_images": 115,
+  "subjects": {
+    "farm_overview": 2,
+    "goat_focus": 3,
+    "multiple_cattle": 10,
+    "single_cattle_focus": 100
+  },
+  "candidate_side_views": 43,
+  "provisional_visual_groups": 14,
+  "confirmed_breed_count": 0,
+  "confirmed_animal_id_count": 0,
+  "model_release": "cid-models-v1",
+  "model_file": "final.keras",
+  "all_single_cattle_top1_counts": {
+    "Holstein cross": 82,
+    "Local": 9,
+    "Red Chittagong": 1,
+    "Sahiwal": 0,
+    "Sindhi": 8
+  },
+  "side_view_top1_counts": {
+    "Holstein cross": 35,
+    "Local": 7,
+    "Red Chittagong": 1,
+    "Sahiwal": 0,
+    "Sindhi": 0
+  },
+  "endpoints_scored": []
+}

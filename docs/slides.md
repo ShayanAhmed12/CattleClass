@@ -1,6 +1,6 @@
 # CattleClass course presentation
 
-The 18-slide deck is available as an [editable PowerPoint with speaker notes](submission/CattleClass-Presentation.pptx) and a [presentation PDF](submission/CattleClass-Presentation.pdf). The 14 main slides cover the six CS4045 topics in 9 minutes 30 seconds, including the demo. Slides 15 through 18 are for questions or a longer presentation.
+The 19-slide deck is available as an [editable PowerPoint with speaker notes](submission/CattleClass-Presentation.pptx) and a [presentation PDF](submission/CattleClass-Presentation.pdf). The 15 main slides cover the six CS4045 topics in 10 minutes, including the demo. Slides 16 through 19 are for questions or a longer presentation.
 
 ## Main presentation
 
@@ -18,8 +18,9 @@ The 18-slide deck is available as an [editable PowerPoint with speaker notes](su
 | Performance evaluation | 0:45 | Compare three methods on the same test folds. Explain why macro-F1 gives each breed equal weight. |
 | Read the confusion matrix | 0:35 | Trace the Sindhi row and compare correct predictions with mistakes to Sahiwal. |
 | What Grad-CAM shows | 1:00 | The gradients for a chosen breed score weight the spatial feature maps. Use the overlay to inspect influential regions. |
+| Engineered and hand-collected tests | 0:30 | Compare the scored CID robustness test with the unlabelled farm photo review. |
 | Age and weight as regression | 0:30 | Explain the three targets and why the median-age baseline matters. |
-| Ethical considerations | 0:35 | Explain how to check suggestions, report limits, and handle photographs. End the main presentation here. |
+| Ethical considerations | 0:35 | Explain how to check suggestions, give the field evidence limit, handle identifiable photos, and disclose AI assistance. End the main talk here. |
 
 Open the app before the talk. Follow the [pretrained setup](../README.md#run-the-research-demo) and launch it with `python demo.py --research`. Use a clear side-view photo you are allowed to share.
 
@@ -33,6 +34,8 @@ Open the app before the talk. Follow the [pretrained setup](../README.md#run-the
 | Age and weight need more evidence | Mean absolute error, the age baseline, and the separate public Angus weight check. |
 
 ## Sources
+
+- [Course guidelines](submission/course-alignment.md) · [Farm review and aggregate outputs](farm-review.md)
 
 - [CID data and folds](data.md) · [Keras model and Grad-CAM implementation](../cattle_breed/model.py) · [Training and evaluation methods](report.md)
 - [Breed metrics](../results/metrics.csv) · [Confusion matrix](../results/cid_cv_details.json) · [Joint results](../results/cid_joint.json) · [Separate public Angus weight check](../results/cowdatabase2_weight.json)

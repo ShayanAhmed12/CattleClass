@@ -38,11 +38,11 @@ Fall 2026 · Submission deadline 29 November 2026
 
 ## 1 Introduction
 
-CattleClass estimates breed from one RGB photograph. It gives farmers, livestock traders and dairy record keepers a breed suggestion they can check against records or with an experienced handler. A photograph shows appearance, so the prediction cannot establish ancestry.
+CattleClass uses CS4045 Option A, image classification, to estimate breed from one RGB photograph. It gives farmers, livestock traders and dairy record keepers a breed suggestion they can check against records or with an experienced handler. A photograph shows appearance, so the prediction cannot establish ancestry.
 
 The classifier assigns probabilities to five labels from the Cow Images Dataset (CID), which documents cattle photographed at markets in Bangladesh. The labels are Holstein cross, Local, Red Chittagong, Sahiwal and Sindhi. CID uses Local as a collective label for indigenous cattle. Its records also include age and weight, which we used in a separate exploratory study. We used EfficientNet-B0 with ImageNet weights as the starting point for the classifier. [CID publication](https://doi.org/10.1145/3542954.3543018) · [EfficientNet](https://proceedings.mlr.press/v97/tan19a.html)
 
-We tested on held-out CID animals and checked how changes in sharpness, lighting and visibility affected breed predictions. The group omitted the farm test proposed as E3. Performance on independent farms is therefore unknown. Both inference models are available from GitHub, and the demo recording is stored privately. [Model release](https://github.com/ShayanAhmed12/CattleClass/releases/tag/cid-models-v1)
+We tested on held-out CID animals and checked how changes in sharpness, lighting and visibility affected breed predictions. A separate farm photo collection was later reviewed for E3. It supports a qualitative check of the released model. Farm breed accuracy remains unknown because the photos lack confirmed breed labels. Both inference models are available from GitHub, and the demo recording is stored privately. [Model release](https://github.com/ShayanAhmed12/CattleClass/releases/tag/cid-models-v1)
 
 ## 2 Data sources and label mapping
 
@@ -136,6 +136,26 @@ The research demo combines the breed classifier with models that estimate age in
 
 \newpage
 
+### 6.2 Hand-collected farm photo review
+
+The CattleFarm collection adds 115 photographs from a separate farm setting. Signage identifies Al Emaan Cattle Farm. The farm images were outside CID training and cross-validation. We used the released all-CID EfficientNet-B0 breed model with the demo's RGB, padding, and centre-crop pipeline. [Farm provenance and review](farm-review.md)
+
+| Photo review outcome | Count |
+|---|---:|
+| One main cattle subject | 100 |
+| Clear side views within those 100 | 43 |
+| Several cattle without a clear target | 10 |
+| Goats as the main subject | 3 |
+| Wide farm scenes | 2 |
+
+The visual review found 14 provisional groups of likely repeat views. The groupings are based on markings, halters, and photo sequences. The same animal may appear in more than one group, and some links may be wrong.
+
+Among the 43 clear side views, the highest-scoring class was Holstein cross on 35 photos, Local on seven and Red Chittagong on one. These counts describe the model's output. The photos have no confirmed breeds or animal IDs. A scored comparison with CID needs independent breed labels and a way to identify repeat animals. [Aggregate results](../results/cattlefarm_review.json)
+
+The engineered CID evaluation applies blur, darkening, and occlusion to labelled held-out photos, so it can measure performance under a controlled change. The farm review uses a different photo source and has no verified reference labels. It shows how the pipeline runs in that setting and leaves farm accuracy, precision, recall, F1, and breed confusion unresolved.
+
+\newpage
+
 ## 7 Error analysis, limitations and ethics
 
 The evaluation script selects up to three correct and three incorrect predictions by confidence. It uses the fold model that scored each photo to create a Grad-CAM overlay. The overlay helps locate image regions that influenced the prediction. We interpret it alongside the photo and the predicted breed. [Grad-CAM](https://arxiv.org/abs/1610.02391)
@@ -144,7 +164,7 @@ In the private gallery, the model called two dark brown Sahiwal cattle Local wit
 
 ![Pooled E2 confusion matrix. Labels show counts. Colour uses a logarithmic scale to distinguish small classes.](submission/figures/cid-confusion.png){width=72%}
 
-CID mostly represents Local cattle and young bulls photographed at markets. Some other breeds have few groups. We could not verify how the original age and weight records were measured. A background-only control performed well on a small weight subset, which raises the possibility that the weight model uses clues from the setting. A future field study would need verified breed, age and weight for the same photographed animals. The raw photos, training checkpoints, galleries and annotations stay private. [Field protocol](traits.md)
+CID mostly represents Local cattle and young bulls photographed at markets. Some other breeds have few groups. We could not verify how the original age and weight records were measured. A background-only control performed well on a small weight subset, which raises the possibility that the weight model uses clues from the setting. A farm breed comparison needs verified breed labels. Age and weight validation needs birth and scale records. Some raw farm uploads show identifiable people, and site permission and reuse terms remain unverified. The report and slides contain aggregate farm results without farm photos. Raw access and publication permission need to be resolved with the repository owner. [Farm review](farm-review.md) · [Field protocol](traits.md)
 
 \newpage
 
@@ -152,7 +172,7 @@ CID mostly represents Local cattle and young bulls photographed at markets. Some
 
 The initial cloud run used Python 3.12, TensorFlow 2.21.0 and Keras 3.15.1 on CPU. The repository provides instructions for running the demo, reproducing the grouped splits and checking the published scores. We checked the workflow with synthetic tests and real CID runs. [Run instructions](../README.md#run-the-research-demo) · [CID provenance](data.md) · [Grouped folds](../results/cid_folds.csv)
 
-The original proposal names the group members. Shayan Ahmed maintained the repository and recorded the technical work in the progress log. The presentation and individual defence are scheduled course activities. OpenAI Codex assisted with implementation, debugging, automated tests and documentation. [Progress tracker](PROGRESS.md) · [Defence questions](defense_questions.md)
+The original proposal names the group members. Shayan Ahmed maintained the repository and recorded the technical work in the progress log. The presentation and individual defence are scheduled course activities. OpenAI Codex assisted with implementation, debugging, automated tests, documentation, and provisional visual review of the farm images. [Progress tracker](PROGRESS.md) · [Defence questions](defense_questions.md)
 
 ### References and submission sources
 

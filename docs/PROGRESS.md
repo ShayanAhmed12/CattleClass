@@ -1,6 +1,6 @@
 # Progress
 
-Repository progress maintained by Shayan Ahmed. Updated 23 November 2026.
+Repository progress maintained by Shayan Ahmed. Updated 1 December 2026.
 
 | Tasks | Status |
 |---|---|
@@ -31,12 +31,12 @@ Dataset scope changed to CID because it links breed, age and weight to the photo
 
 ## Course submission
 
-- The group decided to omit the original proposal’s independent farm test (E3). The final report uses held-out CID folds. Field validation remains outside this submission.
+- Added the hand-collected farm review to the report and slides. The 115 photos support a qualitative review. The scored E3 comparison remains pending independent breed and animal confirmation. Farm image permissions and public access need review. [Farm review](farm-review.md) · [Course guideline check](submission/course-alignment.md)
 - Prepared the [course submission files](submission/README.md), including the final report, original proposal, GitHub link and presentation. Added [precision and recall](../results/cid_per_class.csv) and [anonymized error analysis](error-analysis.md). The presentation and defence remain pending.
 
 - Revised the [final report](submission/CattleClass-Project-Report.pdf) for plain language and clearer explanations of the methods and results.
 
-- Expanded the [course presentation](slides.md) to 18 slides, with a timed main talk and backup slides. Added data figures, a demo screenshot with results, a live-model Grad-CAM example and a worked convolution diagram.
+- Updated the [course presentation](slides.md) to 19 slides. The 10-minute main talk distinguishes engineered CID tests from the exploratory farm review and discloses AI assistance. The worked convolution, robustness, and trait details remain available in the backup slides.
 
 ## Usability and maintenance
 

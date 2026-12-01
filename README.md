@@ -2,7 +2,7 @@
 
 Upload one cattle photo to estimate breed, age in months, and weight in kilograms. The TensorFlow/Keras models use CID, a dataset of Bangladeshi cattle photos and recorded traits. [Open the Colab notebook](cattle-class.ipynb)
 
-[Project reference for developers and assistants](PROJECT.md) · [CS4045 submission files](docs/submission/README.md)
+[Project reference for developers and assistants](PROJECT.md) · [CS4045 submission files](docs/submission/README.md) · [Course guideline check](docs/submission/course-alignment.md)
 
 ## Run the research demo
 
@@ -20,7 +20,7 @@ The one-time download verifies and caches the trained model. Open the URL from t
 
 EfficientNet extracts features from the photo. The breed model scores five supported breeds. Separate regressions estimate age and weight from image features. Test folds keep photos of the same animal and near-duplicates together. [Data and supported breeds](docs/data.md) · [Model and evaluation methods](docs/report.md)
 
-The [project reference](PROJECT.md#data-models-and-evaluation) explains the benchmarks and their limits. Accuracy on independent farms remains unverified.
+The [project reference](PROJECT.md#data-models-and-evaluation) explains the benchmarks and their limits. The farm photo review describes predictions from a separate source. Verified breed labels are still needed to measure farm accuracy. [Farm review](docs/farm-review.md)
 
 ## Explore the project
 
